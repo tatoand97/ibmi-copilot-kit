@@ -1,0 +1,42 @@
+name: ibmi-full
+version: 1
+description: Cambio IBM i de alto riesgo con propuesta, requisitos, diseño y tareas.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Motivación, alcance, capacidades y riesgo.
+    template: proposal.md
+    instruction: |
+      Identifica capacidades nuevas y modificadas por su ruta de specs.
+      Incluye interfaces, datos, transacciones, batch y decisiones pendientes.
+    requires: []
+  - id: specs
+    generates: 'specs/**/*.md'
+    description: Deltas de comportamiento por capacidad.
+    template: spec.md
+    instruction: |
+      Escribe specs/<capability-path>/spec.md por capacidad afectada.
+      Usa secciones ADDED, MODIFIED, REMOVED o RENAMED Requirements cuando correspondan.
+      Usa Requirement y Scenario con los niveles oficiales y SHALL o MUST.
+      Mantén la implementación en el diseño y los hechos históricos en docs.
+      Si ninguna capacidad cambia, sigue la política de conservación descrita en la guía OpenSpec.
+    requires: [proposal]
+  - id: design
+    generates: design.md
+    description: Diseño, dependencias, compatibilidad y plan de transición.
+    template: design.md
+    instruction: |
+      Define contratos, dependencias, datos, transacciones, decisión y alternativa,
+      orden de build y despliegue, migración, reversión y regresión.
+    requires: [proposal, specs]
+  - id: tasks
+    generates: tasks.md
+    description: Implementación y verificación por dependencia.
+    template: tasks.md
+    instruction: |
+      Vincula tareas con escenarios, diseño, dependencias, fuentes y evidencia esperada.
+      Mantén pendientes las verificaciones que todavía carezcan de evidencia.
+    requires: [proposal, specs, design]
+apply:
+  requires: [tasks]
+  tracks: tasks.md

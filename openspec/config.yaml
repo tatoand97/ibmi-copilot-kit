@@ -1,0 +1,10 @@
+schema: ibmi-lite
+context: |
+  Repositorio IBM i. Preservar columnas y contratos legacy, identificar
+  dependencias y documentar evidencia, incertidumbre e impacto operativo.
+  El estado actual se documenta en docs. Las specs describen capacidades.
+rules:
+  proposal:
+    - Cita el comportamiento actual, el alcance y la evidencia disponible.
+  tasks:
+    - Identifica la verificación esperada y conserva pendientes sin evidencia.

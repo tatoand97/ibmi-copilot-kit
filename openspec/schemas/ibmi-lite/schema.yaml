@@ -1,0 +1,23 @@
+name: ibmi-lite
+version: 1
+description: Cambio IBM i localizado con propuesta y tareas.
+artifacts:
+  - id: proposal
+    generates: proposal.md
+    description: Problema, cambio propuesto, alcance y aceptación.
+    template: proposal.md
+    instruction: |
+      Documenta baseline, fuentes, objetos, riesgos y aceptación observable.
+      Identifica vacíos y escala a ibmi-full si hace falta un delta de capacidad.
+    requires: []
+  - id: tasks
+    generates: tasks.md
+    description: Implementación y verificaciones trazables.
+    template: tasks.md
+    instruction: |
+      Relaciona cada tarea con evidencia de cierre y fuentes afectadas.
+      Identifica build y validación requeridos como operaciones pendientes.
+    requires: [proposal]
+apply:
+  requires: [tasks]
+  tracks: tasks.md
